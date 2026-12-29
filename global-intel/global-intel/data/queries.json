@@ -1,0 +1,12 @@
+[
+  { "id": "us-business",   "region": "us", "category": "Business",   "endpoint": "top-headlines", "params": { "country": "us", "category": "business",   "pageSize": "30" } },
+  { "id": "us-technology", "region": "us", "category": "Technology", "endpoint": "top-headlines", "params": { "country": "us", "category": "technology", "pageSize": "30" } },
+  { "id": "us-science",    "region": "us", "category": "Science",    "endpoint": "top-headlines", "params": { "country": "us", "category": "science",    "pageSize": "30" } },
+  { "id": "us-general",    "region": "us", "category": "General",    "endpoint": "top-headlines", "params": { "country": "us", "category": "general",    "pageSize": "30" } },
+  { "id": "us-health",     "region": "us", "category": "Health",     "endpoint": "top-headlines", "params": { "country": "us", "category": "health",     "pageSize": "30" } },
+  { "id": "gb", "region": "gb", "category": null, "endpoint": "everything", "params": { "q": "Britain OR British OR \"United Kingdom\"", "searchIn": "title,description", "language": "en", "sortBy": "publishedAt", "pageSize": "60" } },
+  { "id": "in", "region": "in", "category": null, "endpoint": "everything", "params": { "q": "India OR Indian OR \"New Delhi\" OR Mumbai", "searchIn": "title,description", "language": "en", "sortBy": "publishedAt", "pageSize": "60" } },
+  { "id": "de", "region": "de", "category": null, "endpoint": "everything", "params": { "q": "Germany OR German OR Berlin", "searchIn": "title,description", "language": "en", "sortBy": "publishedAt", "pageSize": "60" } },
+  { "id": "jp", "region": "jp", "category": null, "endpoint": "everything", "params": { "q": "Japan OR Japanese OR Tokyo", "searchIn": "title,description", "language": "en", "sortBy": "publishedAt", "pageSize": "60" } },
+  { "id": "au", "region": "au", "category": null, "endpoint": "everything", "params": { "q": "Australia OR Australian OR Canberra", "searchIn": "title,description", "language": "en", "sortBy": "publishedAt", "pageSize": "60" } }
+]

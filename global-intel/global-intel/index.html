@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <title>Global Intel // News Monitor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%2338bdf8' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#feed">Skip to feed</a>
+
+  <header class="command-bar">
+    <div class="wrap grid">
+      <h1 class="brand"><span class="brand-mark" aria-hidden="true"></span>GLOBAL INTEL <span class="slash">//</span> NEWS MONITOR</h1>
+      <div class="telemetry mono">
+        <span class="clock"><b>UTC</b> <time id="clockUtc">--:--:--</time></span>
+        <span class="clock"><b>LOCAL</b> <time id="clockLocal">--:--:--</time></span>
+        <span class="freshness"><span id="freshDot" class="dot" aria-hidden="true"></span><span id="freshText">Last Updated: —</span></span>
+      </div>
+      <div class="actions">
+        <button id="refreshBtn" class="btn btn-primary" type="button">Refresh Data</button>
+        <button id="settingsBtn" class="btn" type="button" aria-haspopup="dialog">API Settings</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <section class="grid kpis" aria-label="Key metrics">
+      <article class="card kpi">
+        <h2>Total Articles Tracked</h2>
+        <p id="kpiTotal" class="kpi-value mono">—</p>
+        <p id="kpiTotalSub" class="kpi-sub">&nbsp;</p>
+      </article>
+      <article class="card kpi">
+        <h2>Top Trending Region</h2>
+        <p id="kpiRegion" class="kpi-value">—</p>
+        <p id="kpiRegionSub" class="kpi-sub">&nbsp;</p>
+      </article>
+      <article class="card kpi">
+        <h2>Dominant Sector</h2>
+        <p id="kpiCategory" class="kpi-value">—</p>
+        <p id="kpiCategorySub" class="kpi-sub">&nbsp;</p>
+      </article>
+      <article class="card kpi kpi-alert">
+        <h2>High-Alert Signals</h2>
+        <p id="kpiAlerts" class="kpi-value mono">—</p>
+        <p id="kpiAlertsSub" class="kpi-sub">&nbsp;</p>
+      </article>
+    </section>
+
+    <section class="grid card controls" aria-label="Filters">
+      <label class="field field-search">
+        <span>Search</span>
+        <input id="search" type="search" placeholder="Filter by keyword, source…" autocomplete="off">
+      </label>
+      <label class="field field-region">
+        <span>Region</span>
+        <select id="region">
+          <option value="global">Global</option>
+          <option value="us">US</option>
+          <option value="gb">UK</option>
+          <option value="in">India</option>
+          <option value="de">Germany</option>
+          <option value="jp">Japan</option>
+          <option value="au">Australia</option>
+        </select>
+      </label>
+      <label class="field field-sort">
+        <span>Sort</span>
+        <select id="sort">
+          <option value="newest">Newest First</option>
+          <option value="source">Source A-Z</option>
+        </select>
+      </label>
+      <div class="pills" id="pills" role="group" aria-label="Category">
+        <button type="button" class="pill" data-category="All" aria-pressed="true">All</button>
+        <button type="button" class="pill" data-category="Business" aria-pressed="false">Business</button>
+        <button type="button" class="pill" data-category="Technology" aria-pressed="false">Technology</button>
+        <button type="button" class="pill" data-category="Science" aria-pressed="false">Science</button>
+        <button type="button" class="pill" data-category="General" aria-pressed="false">General</button>
+        <button type="button" class="pill" data-category="Health" aria-pressed="false">Health</button>
+      </div>
+    </section>
+
+    <div class="feed-head">
+      <h2>Intelligence Feed</h2>
+      <span id="resultCount" class="mono" aria-live="polite">&nbsp;</span>
+    </div>
+    <section id="feed" class="grid feed" aria-busy="true"></section>
+    <div id="state" class="card state" hidden>
+      <h3 id="stateTitle"></h3>
+      <p id="stateText"></p>
+      <button id="stateBtn" class="btn" type="button"></button>
+    </div>
+    <div class="more"><button id="moreBtn" class="btn" type="button" hidden>Load more</button></div>
+  </main>
+
+  <footer class="wrap footer">
+    News data from <a href="https://newsapi.org" target="_blank" rel="noopener noreferrer">NewsAPI.org</a>.
+    Signal tags are simple keyword matches, not verified assessments.
+  </footer>
+
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <form id="settingsForm" method="dialog" novalidate>
+      <h2 id="settingsTitle">API Settings</h2>
+      <p class="hint">Bring your own key for live fetches. NewsAPI's free plan only accepts browser requests from <code>localhost</code>; elsewhere you need a proxy.</p>
+      <label class="field">
+        <span>NewsAPI key</span>
+        <input id="apiKey" type="password" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="check"><input id="showKey" type="checkbox"> Show key</label>
+      <label class="field">
+        <span>Proxy base URL (optional)</span>
+        <input id="proxyUrl" type="url" placeholder="https://your-proxy.example.com/v2" autocomplete="off">
+      </label>
+      <p class="hint">Stored in this browser's localStorage. The key is sent to NewsAPI, or to your proxy if set, so only use a proxy you control. One refresh uses 10 requests.</p>
+      <p id="settingsError" class="error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="clearKey" class="btn btn-danger" type="button">Remove key</button>
+        <span class="spacer"></span>
+        <button id="cancelBtn" class="btn" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit">Save &amp; fetch</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript><p class="wrap notice">This dashboard needs JavaScript.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
